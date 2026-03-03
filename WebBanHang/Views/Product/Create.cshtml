@@ -1,0 +1,39 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model WebBanHang.Models.ProductViewModel
+
+<h2>Thêm Sản Phẩm Mới</h2>
+
+<form asp-action="Create" enctype="multipart/form-data" method="post">
+    <div class="form-group mb-3">
+        <label>Tên Sản Phẩm</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Giá</label>
+        <input asp-for="Price" type="number" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Danh Mục</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-control"></select>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Hình Ảnh Đại Diện</label>
+        <input asp-for="MainImage" type="file" class="form-control" accept=".jpg,.jpeg,.png" />
+        <span asp-validation-for="MainImage" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Hình Ảnh Bộ Sưu Tập (Nhiều hình)</label>
+        <input asp-for="GalleryImages" type="file" class="form-control" multiple accept=".jpg,.jpeg,.png" />
+        <span asp-validation-for="GalleryImages" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Lưu Sản Phẩm</button>
+</form>

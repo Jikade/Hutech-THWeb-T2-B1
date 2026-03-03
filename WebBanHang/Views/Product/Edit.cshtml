@@ -1,0 +1,62 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model WebBanHang.Models.ProductViewModel
+
+<h2>Cập nhật Sản Phẩm</h2>
+
+<form asp-action="Edit" enctype="multipart/form-data" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="ExistingMainImageUrl" />
+    @for (int i = 0; i < Model.ExistingGalleryImageUrls.Count; i++)
+    {
+        <input type="hidden" asp-for="ExistingGalleryImageUrls[i]" />
+    }
+
+    <div class="form-group mb-3">
+        <label>Tên Sản Phẩm</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Giá</label>
+        <input asp-for="Price" type="number" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Danh Mục</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-control"></select>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Hình Ảnh Đại Diện</label><br />
+        @if (!string.IsNullOrEmpty(Model.ExistingMainImageUrl))
+        {
+            <img src="@Model.ExistingMainImageUrl" style="width: 100px; margin-bottom:10px;" class="img-thumbnail" />
+            <p class="text-muted small">Chọn tệp mới nếu muốn thay đổi ảnh này.</p>
+        }
+        <input asp-for="MainImage" type="file" class="form-control" accept=".jpg,.jpeg,.png" />
+        <span asp-validation-for="MainImage" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Hình Ảnh Bộ Sưu Tập</label><br />
+        @if (Model.ExistingGalleryImageUrls.Any())
+        {
+            <div class="d-flex gap-2 mb-2">
+                @foreach (var url in Model.ExistingGalleryImageUrls)
+                {
+                    <img src="@url" style="width: 80px;" class="img-thumbnail" />
+                }
+            </div>
+            <p class="text-muted small">Tải lên danh sách ảnh mới sẽ ghi đè toàn bộ ảnh bộ sưu tập cũ.</p>
+        }
+        <input asp-for="GalleryImages" type="file" class="form-control" multiple accept=".jpg,.jpeg,.png" />
+        <span asp-validation-for="GalleryImages" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Lưu Thay Đổi</button>
+    <a asp-action="Index" class="btn btn-secondary">Quay Lại</a>
+</form>

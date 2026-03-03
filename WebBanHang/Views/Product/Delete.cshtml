@@ -1,0 +1,33 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model WebBanHang.Models.Product
+
+<div class="alert alert-danger">
+    <h4>Bạn có chắc chắn muốn xóa sản phẩm này không?</h4>
+    <p>Hành động này sẽ xóa dữ liệu và <strong>toàn bộ hình ảnh</strong> của sản phẩm khỏi hệ thống.</p>
+</div>
+
+<div class="card mb-3" style="max-width: 500px;">
+    <div class="row g-0">
+        <div class="col-md-4">
+            @if (!string.IsNullOrEmpty(Model.MainImageUrl))
+            {
+                <img src="@Model.MainImageUrl" class="img-fluid rounded-start" alt="@Model.Name">
+            }
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">@Model.Name</h5>
+                <p class="card-text"><strong>Giá:</strong> @Model.Price.ToString("N0") VNĐ</p>
+                <p class="card-text"><strong>Danh mục:</strong> @Model.Category?.Name</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xác Nhận Xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>
